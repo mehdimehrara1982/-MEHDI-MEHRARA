@@ -6,22 +6,68 @@ media_folder: "images"
 public_folder: "images"
 
 collections:
-  - name: "artworks"
-    label: "Artworks"
+  - name: "it_was_raining"
+    label: "It Was Raining"
     files:
       - name: "artworks"
-        label: "Artwork Collection"
-        file: "content/artworks.json"
+        label: "Artworks"
+        file: "content/collections/it-was-raining/artworks.json"
         format: "json"
         fields:
           - label: "Works"
             name: "works"
             widget: "list"
             fields:
-              - { label: "Title", name: "title", widget: "string" }
               - { label: "Year", name: "year", widget: "string", required: false }
-              - { label: "Collection", name: "collection", widget: "string" }
               - { label: "Medium", name: "medium", widget: "string", required: false }
               - { label: "Dimensions", name: "dimensions", widget: "string", required: false }
-              - { label: "Image", name: "image", widget: "image" }
+              - label: "Image"
+                name: "image"
+                widget: "image"
+                media_folder: "/images/collections/it-was-raining"
+                public_folder: "images/collections/it-was-raining"
+              - { label: "Description", name: "description", widget: "text", required: false }
+
+  - name: "baran_bud"
+    label: "Baran Bud"
+    files:
+      - name: "artworks"
+        label: "Artworks"
+        file: "content/collections/baran-bud/artworks.json"
+        format: "json"
+        fields:
+          - label: "Works"
+            name: "works"
+            widget: "list"
+            fields:
+              - { label: "Year", name: "year", widget: "string", required: false }
+              - { label: "Medium", name: "medium", widget: "string", required: false }
+              - { label: "Dimensions", name: "dimensions", widget: "string", required: false }
+              - label: "Image"
+                name: "image"
+                widget: "image"
+                media_folder: "/images/collections/baran-bud"
+                public_folder: "images/collections/baran-bud"
+              - { label: "Description", name: "description", widget: "text", required: false }
+
+  - name: "pain_is_at_an_angle"
+    label: "Pain Is at an Angle That Fills My Gaze"
+    files:
+      - name: "artworks"
+        label: "Artworks"
+        file: "content/collections/pain-is-at-an-angle/artworks.json"
+        format: "json"
+        fields:
+          - label: "Works"
+            name: "works"
+            widget: "list"
+            fields:
+              - { label: "Year", name: "year", widget: "string", required: false }
+              - { label: "Medium", name: "medium", widget: "string", required: false }
+              - { label: "Dimensions", name: "dimensions", widget: "string", required: false }
+              - label: "Image"
+                name: "image"
+                widget: "image"
+                media_folder: "/images/collections/pain-is-at-an-angle"
+                public_folder: "images/collections/pain-is-at-an-angle"
               - { label: "Description", name: "description", widget: "text", required: false }
