@@ -1,3 +1,12 @@
 {
-  "works": []
+  "works": [
+    {
+      "image": "images/pdfreader_convert_20261204_180630_1.jpg",
+      "title": "Test Artwork",
+      "year": "2001",
+      "collection": "It was raining",
+      "medium": "Acrylic on Canvas",
+      "dimensions": "Test artwork for website setup"
+    }
+  ]
 }
