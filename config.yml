@@ -1,0 +1,27 @@
+backend:
+  name: turbo-github
+  turbo_site_id: c7adc796-792c-4e6e-850b-ebae92dcb411
+
+media_folder: "images"
+public_folder: "images"
+
+collections:
+  - name: "artworks"
+    label: "Artworks"
+    files:
+      - name: "artworks"
+        label: "Artwork Collection"
+        file: "content/artworks.json"
+        format: "json"
+        fields:
+          - label: "Works"
+            name: "works"
+            widget: "list"
+            fields:
+              - { label: "Title", name: "title", widget: "string" }
+              - { label: "Year", name: "year", widget: "string", required: false }
+              - { label: "Collection", name: "collection", widget: "string" }
+              - { label: "Medium", name: "medium", widget: "string", required: false }
+              - { label: "Dimensions", name: "dimensions", widget: "string", required: false }
+              - { label: "Image", name: "image", widget: "image" }
+              - { label: "Description", name: "description", widget: "text", required: false }
