@@ -1,0 +1,243 @@
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@400;500;600&display=swap');
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    background: #111110;
+    color: #eae8e2;
+    font-family: 'DM Sans', sans-serif;
+}
+
+.header {
+    height: 90px;
+    padding: 0 7%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-bottom: 1px solid #292927;
+}
+
+.logo {
+    color: #f1eee7;
+    text-decoration: none;
+    font-size: 17px;
+    letter-spacing: 3px;
+    font-weight: 600;
+}
+
+.logo span, .hero h1 span {
+    color: #b99b70;
+}
+
+nav {
+    display: flex;
+    gap: 35px;
+}
+
+nav a {
+    color: #aaa79f;
+    text-decoration: none;
+    font-size: 10px;
+    letter-spacing: 2px;
+    transition: color .3s;
+}
+
+nav a:hover {
+    color: #c9aa7b;
+}
+
+.hero {
+    min-height: 650px;
+    padding: 90px 7%;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    gap: 65px;
+}
+
+.eyebrow, .section-heading p, .about > p, .contact > p {
+    color: #b99b70;
+    font-size: 10px;
+    letter-spacing: 3px;
+}
+
+.hero h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(65px, 8vw, 115px);
+    line-height: .95;
+    font-weight: 400;
+    letter-spacing: -5px;
+    margin: 35px 0;
+}
+
+.intro {
+    color: #aaa79f;
+    max-width: 370px;
+    line-height: 1.9;
+    font-size: 14px;
+}
+
+.discover {
+    display: inline-block;
+    margin-top: 45px;
+    padding-bottom: 12px;
+    border-bottom: 1px solid #b99b70;
+    color: #eae8e2;
+    text-decoration: none;
+    font-size: 10px;
+    letter-spacing: 2px;
+}
+
+.discover span {
+    color: #b99b70;
+    margin-left: 15px;
+}
+
+.hero-image {
+    position: relative;
+}
+
+.hero-image img {
+    width: 100%;
+    height: 460px;
+    object-fit: cover;
+    filter: saturate(.75);
+}
+
+.image-caption {
+    display: block;
+    margin-top: 15px;
+    color: #77746d;
+    font-size: 9px;
+    letter-spacing: 2px;
+}
+
+.works, .about, .contact {
+    padding: 110px 7%;
+    border-top: 1px solid #292927;
+}
+
+.section-heading h2, .contact h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 48px;
+    font-weight: 400;
+    margin-top: 20px;
+}
+
+.section-description {
+    color: #aaa79f;
+    margin-top: 15px;
+    font-size: 13px;
+}
+
+.empty-gallery {
+    margin-top: 60px;
+    min-height: 200px;
+    border: 1px solid #33312d;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 15px;
+}
+
+.empty-gallery span {
+    color: #b99b70;
+    font-size: 11px;
+    letter-spacing: 3px;
+}
+
+.empty-gallery p {
+    color: #77746d;
+    font-size: 12px;
+}
+
+.about h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(35px, 5vw, 65px);
+    font-weight: 400;
+    line-height: 1.25;
+    margin: 35px 0;
+}
+
+.about > p:last-child {
+    color: #aaa79f;
+    max-width: 600px;
+    font-size: 14px;
+    line-height: 2;
+    letter-spacing: .2px;
+}
+
+.contact h2 {
+    margin-bottom: 30px;
+}
+
+.contact a {
+    color: #b99b70;
+    font-size: 11px;
+    letter-spacing: 2px;
+    text-decoration: none;
+    border-bottom: 1px solid #b99b70;
+    padding-bottom: 10px;
+}
+
+footer {
+    padding: 30px 7%;
+    border-top: 1px solid #292927;
+    display: flex;
+    justify-content: space-between;
+    color: #77746d;
+    font-size: 9px;
+    letter-spacing: 1.5px;
+}
+
+@media (max-width: 750px) {
+    .header {
+        height: auto;
+        padding: 25px 6%;
+        flex-direction: column;
+        gap: 22px;
+    }
+
+    nav {
+        gap: 17px;
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+
+    nav a {
+        font-size: 9px;
+    }
+
+    .hero {
+        grid-template-columns: 1fr;
+        padding: 65px 6%;
+        gap: 45px;
+    }
+
+    .hero h1 {
+        font-size: 76px;
+    }
+
+    .hero-image img {
+        height: 350px;
+    }
+
+    .works, .about, .contact {
+        padding: 75px 6%;
+    }
+
+    footer {
+        flex-direction: column;
+        gap: 15px;
+        padding: 25px 6%;
+    }
+}
