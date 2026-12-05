@@ -241,3 +241,21 @@ footer {
         padding: 25px 6%;
     }
 }
+
+.empty-gallery {
+    border: none;
+    align-items: flex-start;
+    gap: 18px;
+}
+
+.empty-gallery img {
+    width: 100%;
+    max-width: 850px;
+    max-height: 600px;
+    object-fit: contain;
+    object-position: left center;
+}
+
+.empty-gallery span {
+    letter-spacing: 2px;
+}
