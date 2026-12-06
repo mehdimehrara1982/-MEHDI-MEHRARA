@@ -1,0 +1,16 @@
+{
+  "collections": [
+    {
+      "id": "it-was-raining",
+      "title": "It Was Raining",
+      "description": "",
+      "artworks": "content/collections/it-was-raining/artworks.json"
+    },
+    {
+      "id": "pain-is-at-an-angle",
+      "title": "Pain Is at an Angle That Fills My Gaze",
+      "description": "",
+      "artworks": "content/collections/pain-is-at-an-angle/artworks.json"
+    }
+  ]
+}

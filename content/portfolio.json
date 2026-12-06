@@ -1,0 +1,24 @@
+{
+  "collections": [
+    {
+      "id": "it-was-raining",
+      "title": "It Was Raining",
+      "description": "",
+      "works": [
+        {
+          "year": "2021",
+          "medium": "Acrylic on Canvas",
+          "dimensions": "100 × 100 cm",
+          "image": "images/collections/it-was-raining/pdfreader_convert_20261204_180630_1.jpg",
+          "description": ""
+        }
+      ]
+    },
+    {
+      "id": "pain-is-at-an-angle",
+      "title": "Pain Is at an Angle That Fills My Gaze",
+      "description": "",
+      "works": []
+    }
+  ]
+}
