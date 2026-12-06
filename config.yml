@@ -3,7 +3,7 @@ backend:
   turbo_site_id: c7adc796-792c-4e6e-850b-ebae92dcb411
 
 media_folder: "images"
-public_folder: "images"
+public_folder: "/-MEHDI-MEHRARA/images"
 
 collections:
   - name: "portfolio"
