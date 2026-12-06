@@ -555,12 +555,19 @@ nav a.active {
 }
 
 .contact a {
+    display: inline-block;
     color: var(--gold);
-    font-size: 11px;
-    letter-spacing: 2px;
+    font-size: clamp(14px, 2vw, 17px);
+    letter-spacing: 0.5px;
     text-decoration: none;
     border-bottom: 1px solid var(--gold);
     padding-bottom: 10px;
+    overflow-wrap: anywhere;
+    transition: opacity 0.25s ease;
+}
+
+.contact a:hover {
+    opacity: 0.7;
 }
 
 /* FOOTER */
