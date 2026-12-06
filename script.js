@@ -291,3 +291,35 @@ document.addEventListener('DOMContentLoaded', async () => {
         if (event.key === 'ArrowRight') showNext();
     });
 });
+
+// ABOUT SECTION LANGUAGE SWITCH
+document.addEventListener('DOMContentLoaded', () => {
+    const languageButtons = document.querySelectorAll('[data-about-lang]');
+    const languageContents = document.querySelectorAll('[data-about-content]');
+
+    languageButtons.forEach(button => {
+        button.addEventListener('click', () => {
+            const selectedLanguage = button.dataset.aboutLang;
+
+            languageButtons.forEach(item => {
+                const isActive = item === button;
+                item.classList.toggle('active', isActive);
+                item.setAttribute('aria-pressed', String(isActive));
+            });
+
+            languageContents.forEach(content => {
+                content.classList.toggle(
+                    'active',
+                    content.dataset.aboutContent === selectedLanguage
+                );
+            });
+        });
+    });
+
+    languageButtons.forEach(button => {
+        button.setAttribute(
+            'aria-pressed',
+            String(button.classList.contains('active'))
+        );
+    });
+});

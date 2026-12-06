@@ -516,11 +516,38 @@ nav a.active {
     margin: 35px 0;
 }
 
-.about > p:last-child {
+.about-content {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 75px;
+    margin-top: 65px;
+}
+
+.about-block h3 {
+    color: var(--gold);
+    font-family: 'Playfair Display', serif;
+    font-size: 25px;
+    font-weight: 400;
+    margin-bottom: 25px;
+}
+
+.about-block p {
     color: var(--muted);
-    max-width: 600px;
     font-size: 14px;
-    line-height: 2;
+    line-height: 2.1;
+    margin-bottom: 20px;
+}
+
+@media (max-width: 600px) {
+    .about-content {
+        grid-template-columns: 1fr;
+        gap: 45px;
+        margin-top: 40px;
+    }
+
+    .about-block h3 {
+        font-size: 23px;
+    }
 }
 
 .contact h2 {
@@ -654,4 +681,55 @@ footer {
     .collection-info h3 {
         font-size: 21px;
     }
+}
+
+/* ABOUT LANGUAGE SWITCH */
+
+.about-language-switch {
+    display: flex;
+    gap: 12px;
+    margin: 35px 0 45px;
+}
+
+.about-language-switch button {
+    background: transparent;
+    border: 1px solid var(--line);
+    color: var(--muted);
+    padding: 10px 20px;
+    font-family: inherit;
+    font-size: 11px;
+    cursor: pointer;
+    transition: all 0.25s ease;
+}
+
+.about-language-switch button.active,
+.about-language-switch button:hover {
+    color: var(--gold);
+    border-color: var(--gold);
+}
+
+.about-language-content {
+    display: none;
+}
+
+.about-language-content.active {
+    display: block;
+}
+
+.about-language-content[lang="fa"] {
+    text-align: right;
+}
+
+.about-language-content[lang="fa"] .about-content {
+    direction: rtl;
+}
+
+.about-language-content[lang="fa"] .about-block p {
+    text-align: justify;
+    line-height: 2.3;
+}
+
+.about-language-content[lang="fa"] .about-block h3 {
+    letter-spacing: 0;
+    font-family: inherit;
 }
