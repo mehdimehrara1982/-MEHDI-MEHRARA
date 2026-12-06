@@ -1,29 +1,293 @@
 document.addEventListener('DOMContentLoaded', async () => {
- const links=document.querySelectorAll('nav a');
- links.forEach(link=>link.addEventListener('click',()=>{links.forEach(x=>x.classList.remove('active'));link.classList.add('active')}));
- const gallery=document.getElementById('artwork-gallery'); if(!gallery)return; gallery.replaceChildren();
- try {
-  const r=await fetch('content/portfolio.json',{cache:'no-store'}); if(!r.ok)throw Error('Portfolio load failed');
-  const data=await r.json(), collections=Array.isArray(data.collections)?data.collections:[];
-  collections.forEach((c,i)=>{
-   const section=document.createElement('section');section.className='collection-section';
-   const heading=document.createElement('div');heading.className='collection-heading';
-   const number=document.createElement('p');number.textContent=`${String(i+1).padStart(2,'0')} / COLLECTION`;
-   const title=document.createElement('h3');title.textContent=c.title||'Untitled Collection';heading.append(number,title);
-   if(c.description){const p=document.createElement('p');p.className='collection-description';p.textContent=c.description;heading.appendChild(p)}
-   section.appendChild(heading);
-   const grid=document.createElement('div');grid.className='artwork-grid';const works=Array.isArray(c.works)?c.works:[];
-   if(!works.length)grid.textContent='New artworks will be added soon.';
-   works.forEach(w=>{
-    const card=document.createElement('article');card.className='artwork-card';
-    if(w.image){const img=document.createElement('img');img.src=w.image;img.alt=`${c.title||'Collection'} artwork by Mehdi Mehrara`;img.loading='lazy';card.appendChild(img)}
-    const details=document.createElement('div');details.className='artwork-details';
-    const meta=document.createElement('p');meta.className='artwork-meta';meta.textContent=[w.year,w.medium,w.dimensions].filter(Boolean).join('  ·  ');if(meta.textContent)details.appendChild(meta);
-    if(w.description){const p=document.createElement('p');p.className='artwork-description';p.textContent=w.description;details.appendChild(p)}
-    card.appendChild(details);grid.appendChild(card)
-   });
-   section.appendChild(grid);gallery.appendChild(section)
-  });
-  console.log('MEHDI MEHRARA Portfolio loaded successfully.')
- } catch(e){console.error(e);gallery.textContent='The gallery could not be loaded.'}
+    const collectionGallery = document.getElementById('collection-gallery');
+    const collectionView = document.getElementById('collection-view');
+    const artworkView = document.getElementById('artwork-view');
+    const artworkGallery = document.getElementById('artwork-gallery');
+    const titleElement = document.getElementById('active-collection-title');
+    const descriptionElement = document.getElementById('active-collection-description');
+
+    const lightbox = document.getElementById('artwork-lightbox');
+    const lightboxImage = document.getElementById('lightbox-image');
+    const lightboxCaption = document.getElementById('lightbox-caption');
+
+    let collections = [];
+    let activeWorks = [];
+    let activeImageIndex = 0;
+
+    // Navigation
+    document.querySelectorAll('nav a').forEach(link => {
+        link.addEventListener('click', () => {
+            document.querySelectorAll('nav a').forEach(item => item.classList.remove('active'));
+            link.classList.add('active');
+        });
+    });
+
+    // Load portfolio
+    try {
+        const response = await fetch('content/portfolio.json', { cache: 'no-store' });
+        if (!response.ok) throw new Error('Portfolio could not be loaded.');
+
+        const data = await response.json();
+        collections = Array.isArray(data.collections) ? data.collections : [];
+
+        renderCollections();
+        handleRoute();
+
+        console.log('MEHDI MEHRARA Portfolio loaded successfully.');
+    } catch (error) {
+        console.error(error);
+        collectionGallery.textContent = 'The collections could not be loaded. Please try again later.';
+    }
+
+    // Create collection folders
+    function renderCollections() {
+        collectionGallery.replaceChildren();
+
+        if (!collections.length) {
+            collectionGallery.textContent = 'Collections will be added soon.';
+            return;
+        }
+
+        collections.forEach((collection, index) => {
+            const works = Array.isArray(collection.works) ? collection.works : [];
+            const firstArtwork = works.find(work => work.image);
+
+            const card = document.createElement('button');
+            card.type = 'button';
+            card.className = 'collection-card';
+            card.setAttribute('aria-label', `Open ${collection.title || 'collection'}`);
+
+            const folder = document.createElement('span');
+            folder.className = 'folder-art';
+
+            const tab = document.createElement('span');
+            tab.className = 'folder-tab';
+
+            const body = document.createElement('span');
+            body.className = 'folder-body';
+
+            if (firstArtwork) {
+                const image = document.createElement('img');
+                image.className = 'folder-preview';
+                image.src = firstArtwork.image;
+                image.alt = `Preview of ${collection.title || 'art collection'}`;
+                image.loading = 'lazy';
+
+                image.addEventListener('error', () => {
+                    const placeholder = document.createElement('span');
+                    placeholder.className = 'folder-placeholder';
+                    placeholder.textContent = 'M.';
+                    image.replaceWith(placeholder);
+                });
+
+                body.appendChild(image);
+            } else {
+                const placeholder = document.createElement('span');
+                placeholder.className = 'folder-placeholder';
+                placeholder.textContent = 'M.';
+                body.appendChild(placeholder);
+            }
+
+            const overlay = document.createElement('span');
+            overlay.className = 'folder-overlay';
+
+            const number = document.createElement('span');
+            number.className = 'folder-number';
+            number.textContent = String(index + 1).padStart(2, '0');
+
+            const arrow = document.createElement('span');
+            arrow.className = 'folder-open';
+            arrow.textContent = '↗';
+
+            overlay.append(number, arrow);
+            body.appendChild(overlay);
+            folder.append(tab, body);
+
+            const info = document.createElement('span');
+            info.className = 'collection-info';
+
+            const text = document.createElement('span');
+
+            const title = document.createElement('span');
+            title.className = 'collection-title';
+            title.textContent = collection.title || 'Untitled Collection';
+
+            const count = document.createElement('span');
+            count.className = 'collection-count';
+            count.textContent = `${works.length} ${works.length === 1 ? 'ARTWORK' : 'ARTWORKS'}`;
+
+            text.append(title, count);
+
+            const infoArrow = document.createElement('span');
+            infoArrow.className = 'collection-arrow';
+            infoArrow.textContent = '↗';
+
+            info.append(text, infoArrow);
+            card.append(folder, info);
+
+            card.addEventListener('click', () => {
+                location.hash = `collection/${encodeURIComponent(collection.id)}`;
+            });
+
+            collectionGallery.appendChild(card);
+        });
+    }
+
+    // Open a collection
+    function openCollection(collection) {
+        const works = Array.isArray(collection.works) ? collection.works : [];
+
+        collectionView.hidden = true;
+        artworkView.hidden = false;
+
+        titleElement.textContent = collection.title || 'Untitled Collection';
+        descriptionElement.textContent = collection.description || '';
+
+        artworkGallery.replaceChildren();
+        activeWorks = works.filter(work => work.image);
+
+        if (!activeWorks.length) {
+            const empty = document.createElement('div');
+            empty.className = 'empty-collection';
+
+            const symbol = document.createElement('span');
+            symbol.textContent = 'M.';
+
+            const message = document.createElement('p');
+            message.textContent = 'New artworks will be added to this collection soon.';
+
+            empty.append(symbol, message);
+            artworkGallery.appendChild(empty);
+            return;
+        }
+
+        activeWorks.forEach((work, index) => {
+            const card = document.createElement('article');
+            card.className = 'artwork-card';
+
+            const imageButton = document.createElement('button');
+            imageButton.type = 'button';
+            imageButton.className = 'artwork-image-button';
+            imageButton.setAttribute('aria-label', 'View artwork larger');
+
+            const image = document.createElement('img');
+            image.src = work.image;
+            image.alt = `Artwork ${index + 1} by Mehdi Mehrara`;
+            image.loading = 'lazy';
+
+            imageButton.appendChild(image);
+            imageButton.addEventListener('click', () => openLightbox(index));
+
+            const details = document.createElement('div');
+            details.className = 'artwork-details';
+
+            const meta = document.createElement('p');
+            meta.className = 'artwork-meta';
+            meta.textContent = [work.year, work.medium, work.dimensions]
+                .filter(Boolean)
+                .join(' · ');
+
+            if (meta.textContent) details.appendChild(meta);
+
+            if (work.description) {
+                const description = document.createElement('p');
+                description.className = 'artwork-description';
+                description.textContent = work.description;
+                details.appendChild(description);
+            }
+
+            card.append(imageButton, details);
+            artworkGallery.appendChild(card);
+        });
+    }
+
+    // Route handling
+    function handleRoute() {
+        const route = decodeURIComponent(location.hash.slice(1));
+
+        if (route.startsWith('collection/')) {
+            const id = route.slice('collection/'.length);
+            const collection = collections.find(item => item.id === id);
+
+            if (collection) {
+                openCollection(collection);
+                return;
+            }
+        }
+
+        collectionView.hidden = false;
+        artworkView.hidden = true;
+    }
+
+    window.addEventListener('hashchange', handleRoute);
+
+    document.getElementById('back-to-collections').addEventListener('click', () => {
+        location.hash = 'works';
+    });
+
+    // Lightbox
+    function openLightbox(index) {
+        if (!activeWorks.length) return;
+
+        activeImageIndex = index;
+        updateLightbox();
+
+        lightbox.classList.add('open');
+        lightbox.setAttribute('aria-hidden', 'false');
+        document.body.style.overflow = 'hidden';
+    }
+
+    function closeLightbox() {
+        lightbox.classList.remove('open');
+        lightbox.setAttribute('aria-hidden', 'true');
+        document.body.style.overflow = '';
+    }
+
+    function updateLightbox() {
+        const work = activeWorks[activeImageIndex];
+        if (!work) return;
+
+        lightboxImage.src = work.image;
+        lightboxImage.alt = `Artwork by Mehdi Mehrara`;
+
+        lightboxCaption.textContent = [
+            work.year,
+            work.medium,
+            work.dimensions
+        ].filter(Boolean).join(' · ');
+
+        document.getElementById('lightbox-prev').style.display =
+            activeWorks.length > 1 ? '' : 'none';
+
+        document.getElementById('lightbox-next').style.display =
+            activeWorks.length > 1 ? '' : 'none';
+    }
+
+    function showPrevious() {
+        if (!activeWorks.length) return;
+        activeImageIndex = (activeImageIndex - 1 + activeWorks.length) % activeWorks.length;
+        updateLightbox();
+    }
+
+    function showNext() {
+        if (!activeWorks.length) return;
+        activeImageIndex = (activeImageIndex + 1) % activeWorks.length;
+        updateLightbox();
+    }
+
+    document.getElementById('lightbox-close').addEventListener('click', closeLightbox);
+    document.getElementById('lightbox-prev').addEventListener('click', showPrevious);
+    document.getElementById('lightbox-next').addEventListener('click', showNext);
+
+    lightbox.addEventListener('click', event => {
+        if (event.target === lightbox) closeLightbox();
+    });
+
+    document.addEventListener('keydown', event => {
+        if (!lightbox.classList.contains('open')) return;
+
+        if (event.key === 'Escape') closeLightbox();
+        if (event.key === 'ArrowLeft') showPrevious();
+        if (event.key === 'ArrowRight') showNext();
+    });
 });

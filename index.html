@@ -11,10 +11,10 @@
 <body>
 
 <header class="header">
-    <a href="#" class="logo">MEHDI MEHRARA<span>.</span></a>
+    <a href="#home" class="logo">MEHDI MEHRARA<span>.</span></a>
     <nav>
         <a href="#home">HOME</a>
-        <a href="#works">WORKS</a>
+        <a href="#works">COLLECTIONS</a>
         <a href="#about">ABOUT</a>
         <a href="#contact">CONTACT</a>
     </nav>
@@ -26,23 +26,37 @@
         <p class="eyebrow">CONTEMPORARY ARTIST · IRAN</p>
         <h1>MEHDI<br>MEHRARA<span>.</span></h1>
         <p class="intro">Exploring emotions, memories and the beauty of imperfection through painting.</p>
-        <a href="#works" class="discover">DISCOVER MY WORKS <span>↗</span></a>
+        <a href="#works" class="discover">EXPLORE COLLECTIONS <span>↗</span></a>
     </div>
-
     <div class="hero-image">
-        <img src="images/mehdimehrara.jpg" alt="Abstract artwork">
-        <span class="image-caption">SELECTED ARTWORKS — 2026</span>
+        <img src="images/mehdimehrara.jpg" alt="Artwork by Mehdi Mehrara">
+        <span class="image-caption">MEHDI MEHRARA — SELECTED WORKS</span>
     </div>
 </section>
 
 <section class="works" id="works">
     <div class="section-heading">
-        <p>01 / PORTFOLIO</p>
-        <h2>Selected Works</h2>
+        <p>01 / THE PORTFOLIO</p>
+        <h2>Art Collections<span class="heading-dot">.</span></h2>
     </div>
-    <p class="section-description">A selection of paintings and visual explorations.</p>
-    <div class="artwork-grid" id="artwork-gallery" aria-live="polite">
-        <p class="gallery-status">Loading artworks...</p>
+    <p class="section-description">Explore a collection of paintings, ideas and visual journeys.</p>
+
+    <div id="collection-view">
+        <div class="collection-grid" id="collection-gallery">
+            <p class="gallery-status">Loading collections...</p>
+        </div>
+    </div>
+
+    <div id="artwork-view" hidden>
+        <button type="button" class="back-button" id="back-to-collections">
+            <span>←</span> ALL COLLECTIONS
+        </button>
+        <div class="collection-detail-heading">
+            <p class="eyebrow">COLLECTION / SELECTED WORKS</p>
+            <h2 id="active-collection-title"></h2>
+            <p id="active-collection-description"></p>
+        </div>
+        <div class="artwork-grid" id="artwork-gallery"></div>
     </div>
 </section>
 
@@ -58,6 +72,16 @@
     <a href="mailto:">CONTACT ME ↗</a>
 </section>
 </main>
+
+<div class="lightbox" id="artwork-lightbox" aria-hidden="true">
+    <button class="lightbox-close" id="lightbox-close" aria-label="Close">×</button>
+    <button class="lightbox-prev" id="lightbox-prev" aria-label="Previous artwork">‹</button>
+    <figure>
+        <img id="lightbox-image" src="" alt="">
+        <figcaption id="lightbox-caption"></figcaption>
+    </figure>
+    <button class="lightbox-next" id="lightbox-next" aria-label="Next artwork">›</button>
+</div>
 
 <footer>
     <span>© 2026 MEHDI MEHRARA</span>
