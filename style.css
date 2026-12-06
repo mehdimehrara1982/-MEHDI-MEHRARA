@@ -740,3 +740,16 @@ footer {
     letter-spacing: 0;
     font-family: inherit;
 }
+
+/* CONTACT LINKS */
+
+.contact-links {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 30px;
+}
+
+.contact-links a {
+    display: inline-block;
+}
