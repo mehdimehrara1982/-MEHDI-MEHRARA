@@ -48,7 +48,14 @@
       "id": "pain-is-at-an-angle",
       "title": "Pain Is at an Angle That Fills My Gaze",
       "description": "",
-      "works": []
+      "works": [
+        {
+          "image": "/-MEHDI-MEHRARA/images/img_20230202_194709.jpg",
+          "medium": "mixed media on canvas",
+          "dimensions": "100/70",
+          "year": "2014"
+        }
+      ]
     }
   ]
 }
