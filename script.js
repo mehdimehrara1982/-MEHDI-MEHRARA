@@ -10,6 +10,22 @@ document.addEventListener('DOMContentLoaded', async () => {
     const lightboxImage = document.getElementById('lightbox-image');
     const lightboxCaption = document.getElementById('lightbox-caption');
 
+    // Load homepage hero image from Site Settings
+    const heroImage = document.querySelector('.hero-image img');
+
+    try {
+        const settingsResponse = await fetch('content/site-settings.json', { cache: 'no-store' });
+        if (settingsResponse.ok) {
+            const settings = await settingsResponse.json();
+            if (settings.hero_image && heroImage) {
+                heroImage.src = settings.hero_image;
+            }
+        }
+    } catch (error) {
+        console.warn('Homepage image settings could not be loaded:', error);
+    }
+
+
     let collections = [];
     let activeWorks = [];
     let activeImageIndex = 0;

@@ -32,3 +32,13 @@ collections:
                   - { label: "Dimensions", name: "dimensions", widget: "string", required: false }
                   - { label: "Image", name: "image", widget: "image" }
                   - { label: "Description", name: "description", widget: "text", required: false }
+
+  - name: "site-settings"
+    label: "Site Settings"
+    files:
+      - name: "site-settings"
+        label: "Homepage Settings"
+        file: "content/site-settings.json"
+        format: "json"
+        fields:
+          - { label: "Homepage Hero Image", name: "hero_image", widget: "image" }
