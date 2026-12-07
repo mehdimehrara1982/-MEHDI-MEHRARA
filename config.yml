@@ -22,6 +22,7 @@ collections:
               - { label: "ID", name: "id", widget: "string", required: false }
               - { label: "Title", name: "title", widget: "string" }
               - { label: "Description", name: "description", widget: "text", required: false }
+              - { label: "Cover Image", name: "cover_image", widget: "image", required: false }
               - label: "Artworks"
                 name: "works"
                 widget: "list"

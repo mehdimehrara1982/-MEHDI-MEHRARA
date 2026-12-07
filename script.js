@@ -51,6 +51,7 @@ document.addEventListener('DOMContentLoaded', async () => {
         collections.forEach((collection, index) => {
             const works = Array.isArray(collection.works) ? collection.works : [];
             const firstArtwork = works.find(work => work.image);
+            const previewImage = collection.cover_image || (firstArtwork && firstArtwork.image);
 
             const card = document.createElement('button');
             card.type = 'button';
@@ -66,10 +67,10 @@ document.addEventListener('DOMContentLoaded', async () => {
             const body = document.createElement('span');
             body.className = 'folder-body';
 
-            if (firstArtwork) {
+            if (previewImage) {
                 const image = document.createElement('img');
                 image.className = 'folder-preview';
-                image.src = firstArtwork.image;
+                image.src = previewImage;
                 image.alt = `Preview of ${collection.title || 'art collection'}`;
                 image.loading = 'lazy';
 
