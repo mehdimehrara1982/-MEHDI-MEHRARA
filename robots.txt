@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+Disallow: /admin/
+
+Sitemap: https://mehdimehrara1982.github.io/-MEHDI-MEHRARA/sitemap.xml
