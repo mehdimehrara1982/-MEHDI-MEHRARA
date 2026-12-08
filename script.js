@@ -210,7 +210,7 @@ document.addEventListener('DOMContentLoaded', async () => {
 
         const hasEnglish = Boolean(collection.description_en || collection.description);
         const hasPersian = Boolean(collection.description_fa);
-        collectionLanguageSwitch.hidden = !(hasEnglish || hasPersian);
+        collectionLanguageSwitch.hidden = false;
 
         updateCollectionDescription(hasEnglish ? 'en' : 'fa');
 
