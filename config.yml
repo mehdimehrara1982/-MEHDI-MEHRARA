@@ -42,3 +42,4 @@ collections:
         format: "json"
         fields:
           - { label: "Homepage Hero Image", name: "hero_image", widget: "image" }
+          - { label: "About Profile Photo", name: "about_image", widget: "image" }

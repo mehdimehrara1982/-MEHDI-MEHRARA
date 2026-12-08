@@ -1,3 +1,19 @@
+function resolveImagePath(path) {
+    if (!path) return '';
+
+    const repoPrefix = '/-MEHDI-MEHRARA/';
+
+    if (location.pathname.startsWith(repoPrefix)) {
+        return path.startsWith('images/')
+            ? repoPrefix + path
+            : path;
+    }
+
+    return path.startsWith(repoPrefix)
+        ? path.slice(repoPrefix.length)
+        : path;
+}
+
 document.addEventListener('DOMContentLoaded', async () => {
     const collectionGallery = document.getElementById('collection-gallery');
     const collectionView = document.getElementById('collection-view');
@@ -18,7 +34,11 @@ document.addEventListener('DOMContentLoaded', async () => {
         if (settingsResponse.ok) {
             const settings = await settingsResponse.json();
             if (settings.hero_image && heroImage) {
-                heroImage.src = settings.hero_image;
+                heroImage.src = resolveImagePath(settings.hero_image);
+            }
+            const aboutProfileImage = document.querySelector('.about-profile-photo img');
+            if (settings.about_image && aboutProfileImage) {
+                aboutProfileImage.src = resolveImagePath(settings.about_image);
             }
         }
     } catch (error) {
@@ -86,7 +106,7 @@ document.addEventListener('DOMContentLoaded', async () => {
             if (previewImage) {
                 const image = document.createElement('img');
                 image.className = 'folder-preview';
-                image.src = previewImage;
+                image.src = resolveImagePath(previewImage);
                 image.alt = `Preview of ${collection.title || 'art collection'}`;
                 image.loading = 'lazy';
 
@@ -188,7 +208,7 @@ document.addEventListener('DOMContentLoaded', async () => {
             imageButton.setAttribute('aria-label', 'View artwork larger');
 
             const image = document.createElement('img');
-            image.src = work.image;
+            image.src = resolveImagePath(work.image);
             image.alt = `Artwork ${index + 1} by Mehdi Mehrara`;
             image.loading = 'lazy';
 
@@ -264,7 +284,7 @@ document.addEventListener('DOMContentLoaded', async () => {
         const work = activeWorks[activeImageIndex];
         if (!work) return;
 
-        lightboxImage.src = work.image;
+        lightboxImage.src = resolveImagePath(work.image);
         lightboxImage.alt = `Artwork by Mehdi Mehrara`;
 
         lightboxCaption.textContent = [
