@@ -21,7 +21,8 @@ collections:
             fields:
               - { label: "ID", name: "id", widget: "string", required: false }
               - { label: "Title", name: "title", widget: "string" }
-              - { label: "Description", name: "description", widget: "text", required: false }
+              - { label: "Description (English)", name: "description_en", widget: "text", required: false }
+              - { label: "توضیحات (فارسی)", name: "description_fa", widget: "text", required: false }
               - { label: "Cover Image", name: "cover_image", widget: "image", required: false }
               - label: "Artworks"
                 name: "works"

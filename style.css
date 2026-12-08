@@ -769,3 +769,33 @@ footer {
     object-fit: contain;
     border: 1px solid var(--line);
 }
+
+
+/* COLLECTION DESCRIPTION LANGUAGE SWITCH */
+.collection-language-switch {
+    display: flex;
+    gap: 12px;
+    margin: 28px 0 20px;
+}
+
+.collection-language-switch button {
+    background: transparent;
+    border: 1px solid var(--line);
+    color: var(--muted);
+    padding: 10px 20px;
+    font-family: inherit;
+    font-size: 11px;
+    cursor: pointer;
+    transition: all 0.25s ease;
+}
+
+.collection-language-switch button.active,
+.collection-language-switch button:hover {
+    color: var(--gold);
+    border-color: var(--gold);
+}
+
+#active-collection-description[dir="rtl"] {
+    text-align: right;
+    line-height: 2.2;
+}

@@ -21,6 +21,34 @@ document.addEventListener('DOMContentLoaded', async () => {
     const artworkGallery = document.getElementById('artwork-gallery');
     const titleElement = document.getElementById('active-collection-title');
     const descriptionElement = document.getElementById('active-collection-description');
+    const collectionLanguageSwitch = document.getElementById('collection-language-switch');
+    const collectionLanguageButtons = document.querySelectorAll('[data-collection-lang]');
+    let activeCollection = null;
+
+    function updateCollectionDescription(language) {
+        if (!activeCollection) return;
+
+        const isPersian = language === 'fa';
+        const description = isPersian
+            ? (activeCollection.description_fa || '')
+            : (activeCollection.description_en || activeCollection.description || '');
+
+        descriptionElement.textContent = description;
+        descriptionElement.lang = language;
+        descriptionElement.dir = isPersian ? 'rtl' : 'ltr';
+
+        collectionLanguageButtons.forEach(button => {
+            const isActive = button.dataset.collectionLang === language;
+            button.classList.toggle('active', isActive);
+            button.setAttribute('aria-pressed', String(isActive));
+        });
+    }
+
+    collectionLanguageButtons.forEach(button => {
+        button.addEventListener('click', () => {
+            updateCollectionDescription(button.dataset.collectionLang);
+        });
+    });
 
     const lightbox = document.getElementById('artwork-lightbox');
     const lightboxImage = document.getElementById('lightbox-image');
@@ -178,7 +206,13 @@ document.addEventListener('DOMContentLoaded', async () => {
         artworkView.hidden = false;
 
         titleElement.textContent = collection.title || 'Untitled Collection';
-        descriptionElement.textContent = collection.description || '';
+        activeCollection = collection;
+
+        const hasEnglish = Boolean(collection.description_en || collection.description);
+        const hasPersian = Boolean(collection.description_fa);
+        collectionLanguageSwitch.hidden = !(hasEnglish || hasPersian);
+
+        updateCollectionDescription(hasEnglish ? 'en' : 'fa');
 
         artworkGallery.replaceChildren();
         activeWorks = works.filter(work => work.image);

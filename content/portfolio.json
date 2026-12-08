@@ -43,7 +43,9 @@
           "year": "2013"
         }
       ],
-      "cover_image": "/-MEHDI-MEHRARA/images/pdfreader_convert_20261204_180630_6.jpg"
+      "cover_image": "/-MEHDI-MEHRARA/images/pdfreader_convert_20261204_180630_6.jpg",
+      "description_en": "",
+      "description_fa": ""
     },
     {
       "id": "pain-is-at-an-angle",
@@ -134,7 +136,9 @@
           "dimensions": "100/70",
           "image": "/-MEHDI-MEHRARA/images/img_20230520_213728.jpg"
         }
-      ]
+      ],
+      "description_en": "",
+      "description_fa": ""
     }
   ]
 }
